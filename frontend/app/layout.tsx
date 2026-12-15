@@ -13,8 +13,8 @@ const sans = Montserrat({ subsets: ["latin", "vietnamese"], weight: ["300", "400
 export const metadata: Metadata = {
   title: "Ktiu Studio — Chụp ảnh cưới, váy cưới & trang điểm cô dâu TP.HCM",
   description: "Ktiu Studio: chụp ảnh cưới prewedding, cho thuê váy cưới cao cấp, trang điểm cô dâu, phóng sự cưới và album cao cấp tại TP. Hồ Chí Minh.",
-  icons: { icon: [{ url: "/KTIU-favicon/favicon/favicon.svg", type: "image/svg+xml" }, { url: "/KTIU-favicon/favicon/favicon-32.png", sizes: "32x32" }], apple: "/KTIU-favicon/favicon/apple-touch-icon.png" },
-  manifest: "/KTIU-favicon/favicon/site.webmanifest",
+  icons: { icon: [{ url: "/KTIU-favicon-v4-nen-trang/favicon/favicon.ico?v=5", sizes: "any" }, { url: "/KTIU-favicon-v4-nen-trang/favicon/favicon.svg?v=5", type: "image/svg+xml" }, { url: "/KTIU-favicon-v4-nen-trang/favicon/favicon-32.png?v=5", sizes: "32x32" }], apple: "/KTIU-favicon-v4-nen-trang/favicon/apple-touch-icon.png?v=5" },
+  manifest: "/KTIU-favicon-v4-nen-trang/favicon/site.webmanifest",
 };
 
 const noMotion = `document.documentElement.classList.add('js')`;
