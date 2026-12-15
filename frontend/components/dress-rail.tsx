@@ -35,6 +35,8 @@ export function DressRail({ dresses }: { dresses: Dress[] }) {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    // Safari/iOS: giữ phần tử trên layer GPU, tránh móc/ảnh bị mất hình khi vuốt
+    gsap.defaults({ force3D: true });
     const stage = stageRef.current!;
     const inner = innerRef.current!;
     const st = { active: null as number | null, last: 0, intro: false };
@@ -67,7 +69,7 @@ export function DressRail({ dresses }: { dresses: Dress[] }) {
       snaps().forEach((el, i) => { el.style.left = `${i * (W + 16)}px`; });
       inner.style.width = mode === "scroll" ? `${innerW}px` : "100%";
       stage.style.height = `${cards.current[0]?.offsetHeight ?? 440 + 0}px`;
-      stage.style.height = `${(cards.current[0]?.offsetHeight ?? 440) + TOP + slope * innerW + 34}px`;
+      stage.style.height = `${(cards.current[0]?.offsetHeight ?? 440) + TOP + slope * innerW + (mode === "scroll" ? 16 : 34)}px`;
       const rail = railRef.current;
       if (rail) {
         rail.style.left = `${-RAIL_EXT}px`;
@@ -146,7 +148,13 @@ export function DressRail({ dresses }: { dresses: Dress[] }) {
         if (k !== st.last) { st.last = k; setIdx(start + k); }
       };
       stage.addEventListener("scroll", onScroll, { passive: true });
-      const onResize = () => { layoutStatic(); place(mode === "hover" ? st.active : null, 0); };
+      // iOS: thanh địa chỉ co giãn khi vuốt cũng bắn resize (chỉ đổi chiều cao) → bỏ qua, tránh dựng lại giữa chừng
+      let lastW = window.innerWidth;
+      const onResize = () => {
+        if (window.innerWidth === lastW) return;
+        lastW = window.innerWidth;
+        layoutStatic(); place(mode === "hover" ? st.active : null, 0);
+      };
       window.addEventListener("resize", onResize);
       return () => { stage.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); stage.scrollLeft = 0; };
     });

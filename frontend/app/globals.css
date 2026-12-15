@@ -376,7 +376,7 @@ button,a,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media (max-width:899px),(hover:none){
   .dr-head{grid-template-columns:1fr;gap:26px}
   .dr-hint-d{display:none}.dr-hint-m{display:inline}
-  .dr-stage{--ch:min(calc((100vw - 2 * var(--pad) - 70px) * 1.5),72vh);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .dr-stage{--ch:max(340px,min(calc((100vw - 2 * var(--pad) - 70px) * 1.5),calc(100svh - 470px)));overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .dr-stage::-webkit-scrollbar{display:none}
   .dr-inner{min-width:100%}
   .dr-body{grid-template-columns:1fr;gap:26px}
@@ -554,3 +554,20 @@ button,a,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .sel-list li{white-space:nowrap}
 .sel-list li em{flex:none}
 .sel-list li.sel-hl{padding-left:20px;padding-right:20px;box-shadow:inset 3px 0 0 var(--bg)}
+
+/* Mobile: điều hướng bộ váy ngay dưới ảnh, thông tin váy nằm cùng một màn hình */
+@media (max-width:899px){
+  .dr-body{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+  .dr-info{display:contents}
+  .dr-stage{order:1;align-self:stretch}
+  .dr-nav{order:2}
+  .dr-txt{order:3;align-self:stretch}
+  .dr-txt h3{font-size:clamp(26px,7.5vw,34px)}
+  .dr-tag{font-size:18px;margin-top:4px}
+  .dr-info .dr-specs{display:none}
+  .dr-info>.btn{order:4;align-self:stretch;text-align:center}
+  .dr-arrow{width:46px;height:46px}
+  .dr-hanger{filter:none}
+  .dr-stage,.dr-item,.hk{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+}
+@media (max-width:899px){.dr-nav{padding-right:54px}}
