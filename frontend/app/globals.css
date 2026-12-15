@@ -571,3 +571,16 @@ button,a,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   .dr-stage,.dr-item,.hk{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 }
 @media (max-width:899px){.dr-nav{padding-right:54px}}
+
+/* Chiều rộng thẻ váy xác định bằng CSS (Safari iOS tính sai khi để tự co giãn theo ảnh → thanh treo bị dài) */
+.dr-stage{--cw:calc(var(--ch) * 2 / 3)}
+.dr-item,.dr-card{width:var(--cw)}
+@media (max-width:899px){
+  .dr-nav{padding-right:0;justify-content:center;touch-action:pan-y}
+  .dr-nav .dr-arrow{display:none}
+  .dr-dots{flex:none;gap:6px}
+  .dr-dots button{height:22px;width:34px;background:none;position:relative}
+  .dr-dots button::after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--line);transition:background .3s}
+  .dr-dots button.on{width:56px;background:none}
+  .dr-dots button.on::after{background:var(--ink)}
+}

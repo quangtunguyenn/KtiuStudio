@@ -27,6 +27,15 @@ export function DressRail({ dresses }: { dresses: Dress[] }) {
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const hooksB = useRef<(HTMLDivElement | null)[]>([]);
   const hooksF = useRef<(HTMLDivElement | null)[]>([]);
+  const swipeX = useRef<number | null>(null);
+  // vuốt trái/phải trên thanh điều hướng nhỏ để chuyển bộ váy
+  const navDown = (e: React.TouchEvent) => { swipeX.current = e.touches[0].clientX; };
+  const navUp = (e: React.TouchEvent) => {
+    if (swipeX.current === null) return;
+    const dx = e.changedTouches[0].clientX - swipeX.current;
+    swipeX.current = null;
+    if (Math.abs(dx) > 28) turn(page + (dx < 0 ? 1 : -1));
+  };
   const turn = (p: number) => {
     const np = ((p % pages) + pages) % pages;
     setPage(np);
@@ -225,7 +234,7 @@ export function DressRail({ dresses }: { dresses: Dress[] }) {
           <li><span>Xưởng</span>Xưởng áo cưới riêng Ktiu</li>
           <li><span>Thử váy</span>Theo lịch hẹn tại studio</li>
         </ul>
-        <div className="dr-nav">
+        <div className="dr-nav" onTouchStart={navDown} onTouchEnd={navUp}>
           <button type="button" className="dr-arrow" onClick={() => turn(page - 1)} aria-label="Bộ váy trước">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
