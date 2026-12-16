@@ -30,6 +30,13 @@ export function BookingForm() {
       <Select name="service" label="Dịch vụ quan tâm" options={[...SERVICES.map((x) => x.name), "Gói trọn gói"]} />
       <label><span>Ngày dự kiến</span><input name="date" type="date" /></label>
       <label className="full"><span>Lời nhắn</span><textarea name="note" rows={3} placeholder="Địa điểm, phong cách mong muốn…" /></label>
+      <div className="full form-consent">
+        <label className="consent-check">
+          <input type="checkbox" name="agree" required />
+          <span>Tôi đã đọc và đồng ý với điều khoản và chính sách riêng tư</span>
+        </label>
+        <a className="consent-link" href="/dieu-khoan" target="_blank" rel="noopener">Điều khoản và chính sách riêng tư</a>
+      </div>
       <button className="btn btn-solid full" disabled={state === "sending"} data-magnetic="">
         {state === "sending" ? "Đang gửi…" : "Gửi yêu cầu đặt lịch"}
       </button>
